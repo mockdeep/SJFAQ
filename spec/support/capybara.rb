@@ -2,7 +2,6 @@
 
 require "capybara/rails"
 
-require_relative "capybara/rack_test"
 require_relative "capybara/rich_text"
 
 Capybara.enable_aria_label = true
