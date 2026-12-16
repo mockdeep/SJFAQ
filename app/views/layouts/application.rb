@@ -19,6 +19,7 @@ module Views
             title { "Justice.Garden" }
             csrf_meta_tags
             csp_meta_tag
+            pwa_tags
 
             stylesheet_link_tag(
               "application",
@@ -54,6 +55,16 @@ module Views
             yield
           end
         end
+      end
+
+      private
+
+      def pwa_tags
+        link(rel: "manifest", href: pwa_manifest_path)
+        return unless Rails.configuration.x.service_worker
+
+        path = pwa_service_worker_path(format: :js)
+        meta(name: "service-worker", content: path)
       end
     end
   end
