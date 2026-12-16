@@ -7,6 +7,7 @@ class User < ApplicationRecord
 
   has_many :questions, dependent: :restrict_with_exception
   has_many :answers, dependent: :restrict_with_exception
+  has_many(:push_subscriptions, dependent: :delete_all)
 
   normalizes :email, with: ->(email) { email.to_s.strip.downcase }
 
@@ -25,5 +26,13 @@ class User < ApplicationRecord
 
   def logged_in?
     true
+  end
+
+  # Sends a push notification to each device the user turned notifications on
+  # for. `path` is the page to open when the notification is clicked.
+  def notify(title:, body:, path:)
+    push_subscriptions.each do |subscription|
+      PushNotificationJob.perform_later(subscription, title:, body:, path:)
+    end
   end
 end
