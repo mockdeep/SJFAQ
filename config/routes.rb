@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   resources :questions, only: [:new, :create, :edit, :update] do
     resources :answers, only: [:new, :create, :edit, :update], shallow: true
   end
+  resource :push_subscription, only: [:create, :destroy]
 
   constraints AdminConstraint.new do
     mount MissionControl::Jobs::Engine, at: "jobs"
