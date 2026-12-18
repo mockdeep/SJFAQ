@@ -5,9 +5,11 @@ import { session } from "@hotwired/turbo";
 import "@rails/actioncable";
 import "trix";
 import "@rails/actiontext";
+import { syncPushSubscription } from "./pwa/push_sync";
 
 import "./controllers/index";
 
 session.drive = false;
 
 registerServiceWorker();
+void syncPushSubscription();
