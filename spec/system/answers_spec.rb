@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe "answers", :js do
+RSpec.describe "answers" do
   it "allows admins to create answers" do
     user = create_and_sign_in_admin
     create_question(user:, text: "Where is Spain?")

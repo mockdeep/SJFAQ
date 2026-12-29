@@ -7,6 +7,7 @@ module Views
       include Phlex::Rails::Helpers::CSPMetaTag
       include Phlex::Rails::Helpers::StylesheetLinkTag
       include Phlex::Rails::Helpers::JavascriptIncludeTag
+      include Phlex::Rails::Helpers::ButtonTo
       include Phlex::Rails::Helpers::LinkTo
       include Phlex::Rails::Helpers::CurrentPage
       include Phlex::Rails::Helpers::Flash
@@ -38,7 +39,7 @@ module Views
               plain(current_user.email)
               br
               link_to("Account", account_path(current_user))
-              link_to("Log Out", session_path, method: :delete)
+              button_to("Log Out", session_path, method: :delete)
             else
               unless current_page?(new_session_path)
                 link_to("Log In", new_session_path)

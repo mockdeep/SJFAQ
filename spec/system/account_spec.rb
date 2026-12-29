@@ -37,15 +37,15 @@ RSpec.describe "user account" do
   it "does not allow user to sign up with invalid email" do
     sign_up_with(email: "boo#boo")
 
-    expect(page).to have_flash(:error, "problem setting up your account")
-    expect(page).to have_error("Email is invalid")
+    expect(page).to have_field("Email", valid: false, focused: true)
+    expect(page).to have_current_path(new_account_path)
   end
 
   it "does not allow user to sign up with invalid password" do
     sign_up_with(password: "")
 
-    expect(page).to have_flash(:error, "problem setting up your account")
-    expect(page).to have_error("Password can't be blank")
+    expect(page).to have_field("Password", valid: false, focused: true)
+    expect(page).to have_current_path(new_account_path)
   end
 
   it "does not allow user to sign up with invalid password confirmation" do
