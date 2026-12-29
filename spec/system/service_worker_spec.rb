@@ -3,7 +3,7 @@
 require "puma"
 require "puma/server"
 
-RSpec.describe "service worker", :js do
+RSpec.describe "service worker" do
   # Runs the app on its own port for the block, so that the spec can go offline
   # afterwards. Browsers tie service workers to a port, so this also keeps the
   # worker away from other specs.

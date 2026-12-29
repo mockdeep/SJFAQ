@@ -62,6 +62,20 @@ RSpec.describe AccountsController do
 
         expect(response.body).to include("New Account")
       end
+
+      it "shows an error when the email is invalid" do
+        post(account_path, params: invalid_create_params)
+
+        expect(response.parsed_body.text).to include("Email is invalid")
+      end
+
+      it "shows an error when the password is blank" do
+        params = { user: { email: "demo@exampoo.com", password: "" } }
+
+        post(account_path, params:)
+
+        expect(response.parsed_body.text).to include("Password can't be blank")
+      end
     end
 
     context "when the email is already taken" do
